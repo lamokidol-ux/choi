@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-deep: #040814;
+    --bg-surface: #0a1228;
+    --accent-cyan: #00e5ff;
+    --accent-violet: #7c3aed;
+    --border-glass: rgba(148, 163, 184, 0.14);
+  }
+
+  html {
+    background-color: #040814;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 229, 255, 0.12), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 5%, rgba(124, 58, 237, 0.14), transparent 55%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(30, 58, 138, 0.16), transparent 60%),
+      #040814;
+    overflow-x: hidden;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(13, 23, 51, 0.78), rgba(7, 13, 30, 0.86));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.glass-panel-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 229, 255, 0.32);
+  box-shadow: 0 12px 32px -12px rgba(0, 229, 255, 0.18);
+}
+
+.safe-pb {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+
+.safe-pt {
+  padding-top: max(env(safe-area-inset-top, 0px), 0px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040814;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.45);
+}
+
+/* Reduce Motion / Performance Mode */
+.reduce-effects * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+.reduce-effects .glass-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(10, 18, 40, 0.96);
+}
